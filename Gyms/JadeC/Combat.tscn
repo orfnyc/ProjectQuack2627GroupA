@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://bwygwgbiuysis"]
+
+[ext_resource type="PackedScene" uid="uid://cja8l37nxfuuv" path="res://Gyms/JadeC/PlayerStat.tscn" id="1_1kcwy"]
+[ext_resource type="PackedScene" uid="uid://5uk50hbojew4" path="res://Gyms/JadeC/diceRoll.tscn" id="2_etss2"]
+[ext_resource type="Script" uid="uid://bkk4ottsyuu68" path="res://Gyms/JadeC/enemy.gd" id="3_etss2"]
+[ext_resource type="Script" uid="uid://crfk0fa0n5myw" path="res://Gyms/JadeC/combat_ui.gd" id="4_umxt3"]
+
+[node name="Combat" type="Control" unique_id=1557293413]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="PlayerStat" parent="." unique_id=1183348781 instance=ExtResource("1_1kcwy")]
+
+[node name="DiceRoll" parent="." unique_id=489052385 instance=ExtResource("2_etss2")]
+
+[node name="enemy" type="Node2D" parent="." unique_id=1532029272]
+script = ExtResource("3_etss2")
+
+[node name="douge" type="Button" parent="." unique_id=1490774196]
+layout_mode = 0
+offset_left = 465.0
+offset_top = 447.0
+offset_right = 703.0
+offset_bottom = 589.0
+text = "Heal"
+
+[node name="heal" type="Button" parent="." unique_id=942577121]
+layout_mode = 0
+offset_left = 773.0
+offset_top = 254.0
+offset_right = 1011.0
+offset_bottom = 396.0
+text = "Heal"
+
+[node name="magicalAttack" type="Button" parent="." unique_id=1665042757]
+visible = false
+layout_mode = 0
+offset_left = 154.0
+offset_top = 391.0
+offset_right = 392.0
+offset_bottom = 533.0
+text = "magicalAttack"
+
+[node name="physicalAttack" type="Button" parent="." unique_id=1132771909]
+layout_mode = 0
+offset_left = 154.0
+offset_top = 227.0
+offset_right = 392.0
+offset_bottom = 369.0
+text = "physicalAttack"
+
+[node name="Combat_UI" type="Control" parent="." unique_id=858962561]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_umxt3")
+
+[node name="playerHP_Bar" type="ProgressBar" parent="Combat_UI" unique_id=187457935]
+layout_mode = 0
+offset_left = 154.0
+offset_top = 108.0
+offset_right = 367.0
+offset_bottom = 170.0
+fill_mode = 1
+
+[node name="enemyHP_Bar" type="ProgressBar" parent="Combat_UI" unique_id=723133911]
+layout_mode = 0
+offset_left = 773.0
+offset_top = 108.0
+offset_right = 986.0
+offset_bottom = 170.0
+fill_mode = 1
+
+[connection signal="pressed" from="physicalAttack" to="enemy" method="_on_physical_attack_pressed"]

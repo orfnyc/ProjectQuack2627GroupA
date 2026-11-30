@@ -14,9 +14,10 @@ var diceRoll = true
 
 var HP = 0
 
-var health = 10
-var strength = 14
-var speed = 16
+@onready var stats = $"../PlayerStat"
+@onready var health: int = stats.player_health
+@onready var strength: int = stats.player_strength
+@onready var speed: int = stats.player_speed
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -59,15 +60,55 @@ func attackBonus():
 		
 	
 func DodgeBonus():
-	pass
+	if speed <= 8:
+		diceNum -= 1
+		print(diceNum)
+	elif speed <= 10:
+		print(diceNum)
+	elif speed <= 12:
+		diceNum += 1
+		print(diceNum)
+	elif speed <= 14:
+		diceNum += 2
+		print(diceNum)
+	elif speed <= 16:
+		diceNum += 3
+		print(diceNum)
+	elif speed <= 18:
+		diceNum += 4
+		print(diceNum)
+	else:
+		diceNum +=5
+		print(diceNum)
 	
 func HealingBonus():
-	pass
+	if  health <= 8:
+		diceNum -= 1
+		print(diceNum)
+	elif health <= 10:
+		print(diceNum)
+	elif health <= 12:
+		diceNum += 1
+		print(diceNum)
+	elif health <= 14:
+		diceNum += 2
+		print(diceNum)
+	elif health <= 16:
+		diceNum += 3
+		print(diceNum)
+	elif health <= 18:
+		diceNum += 4
+		print(diceNum)
+	else:
+		diceNum +=5
+		print(diceNum)
 	
 		
 
 func _on_roll_action_pressed() -> void:
 	print("pressed")
+	print(health)
+	print(strength)
 	diceRoll = false
 	
 
